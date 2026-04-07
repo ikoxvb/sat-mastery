@@ -1,0 +1,39 @@
+:root {
+  --bg: #fff7ee;
+  --bg-2: #ffe8d1;
+  --text: #201f1d;
+  --muted: #5f5a54;
+  --line: #e3cfba;
+  --accent: #ff5f22;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: "Archivo", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 10% 12%, rgba(255,95,34,.2), transparent 32%), linear-gradient(135deg, var(--bg), var(--bg-2));
+}
+.noise { position: fixed; inset: 0; pointer-events: none; opacity: .08; background-image: radial-gradient(rgba(0,0,0,.6) .34px, transparent .34px); background-size: 3px 3px; }
+.topbar, main { position: relative; z-index: 1; }
+.topbar { width: min(1120px, 92vw); margin: 1.2rem auto 0; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: .8rem; background: rgba(255,255,255,.7); backdrop-filter: blur(8px); }
+.logo { text-decoration: none; color: var(--text); font-family: "Chakra Petch", sans-serif; font-weight: 700; }
+nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--accent); }
+.pill { text-decoration: none; color: white; background: var(--accent); padding: .62rem .95rem; border-radius: 999px; font-weight: 700; }
+main { width: min(1120px, 92vw); margin: 0 auto; }
+.hero { margin-top: 4.8rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .11em; color: var(--accent); font-size: .74rem; }
+h1, h2 { font-family: "Chakra Petch", sans-serif; }
+h1 { margin-top: .7rem; font-size: clamp(2rem, 6vw, 4.3rem); max-width: 12ch; line-height: 1.03; }
+.hero p { margin-top: 1rem; max-width: 62ch; color: var(--muted); line-height: 1.7; }
+.sections { margin-top: 2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.sections article, .bands { border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.7); padding: 1.1rem; }
+.sections p { margin-top: .6rem; color: var(--muted); line-height: 1.6; }
+.bands { margin-top: 1rem; }
+.bands ul { margin-top: .7rem; padding-left: 1rem; color: var(--muted); display: grid; gap: .45rem; line-height: 1.55; }
+@media (max-width: 930px) {
+  .topbar { flex-wrap: wrap; }
+  nav { width: 100%; justify-content: space-between; }
+  .sections { grid-template-columns: 1fr; }
+}
